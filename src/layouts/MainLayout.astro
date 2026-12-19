@@ -52,12 +52,17 @@ const socialImage = new URL(image, Astro.site ?? siteConfig.siteUrl);
       if (mobileToggle && mobileNav) {
         const setOpen = (open) => {
           mobileToggle.setAttribute('aria-expanded', String(open));
+          mobileToggle.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
           mobileNav.toggleAttribute('data-open', open);
           document.body.classList.toggle('nav-open', open);
         };
         mobileToggle.addEventListener('click', () => setOpen(mobileToggle.getAttribute('aria-expanded') !== 'true'));
         mobileNav.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => setOpen(false)));
         document.addEventListener('keydown', (event) => { if (event.key === 'Escape') setOpen(false); });
+        document.addEventListener('click', (event) => {
+          if (mobileToggle.getAttribute('aria-expanded') === 'true' && !event.target.closest('[data-site-header]')) setOpen(false);
+        });
+        window.addEventListener('resize', () => { if (window.innerWidth > 1023) setOpen(false); }, { passive: true });
       }
       const revealItems = document.querySelectorAll('[data-reveal]');
       if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {

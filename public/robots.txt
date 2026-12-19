@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://j-cloud.example/sitemap-index.xml
+Sitemap: https://jcloudweb.jtechcloud.workers.dev/sitemap-index.xml

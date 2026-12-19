@@ -1,11 +1,13 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "j-cloud-website",
+  "name": "jcloudweb",
+  "account_id": "bffc99955884e8ee4fbf2e898603d4d4",
   "compatibility_date": "2026-09-29",
   "assets": {
-    "binding": "ASSETS",
     "not_found_handling": "single-page-application",
-    "run_worker_first": true
+    "run_worker_first": false,
+    "directory": "./dist/client"
   },
+  "workers_dev": true,
   "observability": { "enabled": true }
 }

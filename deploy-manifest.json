@@ -1,0 +1,13 @@
+{
+  "entrypoint": "static-worker.js",
+  "compatibilityDate": "2026-09-29",
+  "modules": [
+    {
+      "name": "static-worker.js",
+      "type": "esm",
+      "path": "./static-worker.js"
+    }
+  ],
+  "assetsDirectory": "./dist/client",
+  "spa": true
+}

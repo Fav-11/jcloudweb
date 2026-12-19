@@ -2,6 +2,18 @@
 import MainLayout from './MainLayout.astro';
 import { legalConfig, legalDocuments } from '../config/legal.js';
 const { title, description, sections = [], updated = legalConfig.lastUpdated, effective = legalConfig.effectiveDate } = Astro.props;
+
+// Section titles in the source content sometimes carry their own numbering.
+// Strip it for display (the layout supplies its own index) and derive stable
+// anchors so the "On this page" links work.
+const cleanTitle = (value: string) => value.replace(/^\d+\.\s*/, '');
+const slugify = (value: string) =>
+  cleanTitle(value).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+const normalizedSections = sections.map((section: { id?: string; title: string }, index: number) => ({
+  ...section,
+  id: section.id ?? (slugify(section.title) || `section-${index + 1}`),
+  displayTitle: cleanTitle(section.title),
+}));
 ---
 <MainLayout title={title} description={description}>
   <div class="legal-page">
@@ -30,12 +42,12 @@ const { title, description, sections = [], updated = legalConfig.lastUpdated, ef
         </header>
         <div class="legal-toc">
           <p>On this page</p>
-          <ol>{sections.map((section: { id: string; title: string }) => <li><a href={`#${section.id}`}>{section.title}</a></li>)}</ol>
+          <ol>{normalizedSections.map((section: { id: string; displayTitle: string }) => <li><a href={`#${section.id}`}>{section.displayTitle}</a></li>)}</ol>
         </div>
         <div class="legal-content">
-          {sections.map((section: { id: string; title: string; paragraphs?: string[]; items?: string[]; subsections?: { title: string; paragraphs?: string[]; items?: string[] }[] }, index: number) => (
+          {normalizedSections.map((section: { id: string; displayTitle: string; paragraphs?: string[]; items?: string[]; subsections?: { title: string; paragraphs?: string[]; items?: string[] }[] }, index: number) => (
             <section id={section.id}>
-              <h2><span>{String(index + 1).padStart(2, '0')}</span>{section.title}</h2>
+              <h2><span>{String(index + 1).padStart(2, '0')}</span>{section.displayTitle}</h2>
               {section.paragraphs?.map((paragraph: string) => <p>{paragraph}</p>)}
               {section.items && <ul>{section.items.map((item: string) => <li>{item}</li>)}</ul>}
               {section.subsections?.map((sub: { title: string; paragraphs?: string[]; items?: string[] }) => <><h3>{sub.title}</h3>{sub.paragraphs?.map((paragraph: string) => <p>{paragraph}</p>)}{sub.items && <ul>{sub.items.map((item: string) => <li>{item}</li>)}</ul>}</>)}

@@ -2,7 +2,7 @@
 import MainLayout from '../layouts/MainLayout.astro';
 import { downloads, isReleaseVerified } from '../config/downloads.js';
 import DownloadButton from '../components/DownloadButton.astro';
-import { Download, ExternalLink, GitBranch, Clock, Info } from '@lucide/astro';
+import { Download, ExternalLink, GitBranch, Clock, Info, ShieldCheck, FileArchive } from '@lucide/astro';
 ---
 
 <MainLayout title="Download J-Cloud Windows Server" description="Download the official J-Cloud Windows Server installer from GitHub Releases.">
@@ -24,7 +24,27 @@ import { Download, ExternalLink, GitBranch, Clock, Info } from '@lucide/astro';
           </div>
           <p style="color: var(--text-muted); margin-bottom: 1.25rem;">Installs the FastAPI-based laptop server that provides file browsing, upload, download, rename, delete and folder management, plus local pairing and session enforcement.</p>
           <DownloadButton />
-          {!isReleaseVerified && (
+          {isReleaseVerified ? (
+            <div class="release-verified">
+              <ShieldCheck size={20} aria-hidden="true" />
+              <div>
+                <strong>Verified public release</strong>
+                <p>Downloaded directly from GitHub Releases. The installer's SHA-256 digest matches the value published by GitHub.</p>
+                {downloads.sha256 && (
+                  <div class="checksum-block">
+                    <span class="checksum-label">SHA-256 checksum</span>
+                    <code>{downloads.sha256}</code>
+                    <p>
+                      Compare this value after downloading.
+                      {downloads.releaseUrl && (
+                        <> <a href={downloads.releaseUrl} target="_blank" rel="noopener">View release on GitHub <ExternalLink size={12} aria-hidden="true" /></a></>
+                      )}
+                    </p>
+                  </div>
+                )}
+              </div>
+            </div>
+          ) : (
             <div style="margin-top: 1rem; padding: 1rem; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);">
               <p style="color: var(--text-dim); font-size: 0.9rem; margin: 0;"><strong>Release pending verification.</strong> The repository and installer asset have not yet been configured. No download link is active until a verified public GitHub release is supplied.</p>
             </div>
@@ -42,7 +62,14 @@ import { Download, ExternalLink, GitBranch, Clock, Info } from '@lucide/astro';
             <Clock size={18} aria-hidden="true" style="color: var(--accent); flex-shrink: 0;" />
             <div>
               <div style="font-weight: 700; color: var(--text); font-size: 0.95rem;">Release date</div>
-              <div style="color: var(--text-muted); font-size: 0.9rem;">{downloads.releaseDate ?? 'Pending verification'}</div>
+              <div style="color: var(--text-muted); font-size: 0.9rem;">{downloads.releaseDate ?? 'Not published'}</div>
+            </div>
+          </div>
+          <div style="display: flex; align-items: flex-start; gap: 10px; margin-bottom: 1rem;">
+            <FileArchive size={18} aria-hidden="true" style="color: var(--accent); flex-shrink: 0;" />
+            <div>
+              <div style="font-weight: 700; color: var(--text); font-size: 0.95rem;">Installer</div>
+              <div class="download-filename">{downloads.installerFilename ?? 'Not published'}</div>
             </div>
           </div>
           <hr style="border: none; border-top: 1px solid var(--border); margin: 1.25rem 0;" />
@@ -72,7 +99,10 @@ import { Download, ExternalLink, GitBranch, Clock, Info } from '@lucide/astro';
         ) : (
           <p style="color: var(--text-dim); font-size: 0.9rem; margin: 0;">Release notes will appear here once a verified release is configured.</p>
         )}
-        <p style="color: var(--text-dim); font-size: 0.85rem; margin-top: 0.75rem;">Full release history: {downloads.repository.releasesUrl ? (<a href={downloads.repository.releasesUrl} target="_blank" rel="noopener">GitHub Releases <ExternalLink size={14} aria-hidden="true" style="margin-left: 4px;" /></a>) : (<span style="color: var(--text-dim);">not yet configured</span>)}</p>
+        <p style="color: var(--text-dim); font-size: 0.85rem; margin-top: 0.75rem;">
+          {downloads.releaseUrl && (<><a href={downloads.releaseUrl} target="_blank" rel="noopener">Release v{downloads.displayVersion} <ExternalLink size={14} aria-hidden="true" style="margin-left: 4px;" /></a><span aria-hidden="true"> · </span></>)}
+          Full release history: {downloads.repository.releasesUrl ? (<a href={downloads.repository.releasesUrl} target="_blank" rel="noopener">GitHub Releases <ExternalLink size={14} aria-hidden="true" style="margin-left: 4px;" /></a>) : (<span style="color: var(--text-dim);">not yet configured</span>)}
+        </p>
       </div>
     </div>
   </section>
@@ -81,4 +111,46 @@ import { Download, ExternalLink, GitBranch, Clock, Info } from '@lucide/astro';
 <style>
   aside h3 { margin-top: 0; }
   aside hr { margin: 1rem 0; }
+  .release-verified {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    margin-top: 1rem;
+    padding: 1rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+  }
+  .release-verified > svg { color: var(--accent); flex: none; margin-top: 2px; }
+  .release-verified strong { display: block; color: var(--text); font-size: 0.95rem; }
+  .release-verified p { margin: 0.3rem 0 0; color: var(--text-muted); font-size: 0.88rem; }
+  .checksum-block {
+    margin-top: 0.75rem;
+    padding: 0.75rem;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+  }
+  .checksum-label {
+    display: block;
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--text-dim);
+    margin-bottom: 0.3rem;
+  }
+  .checksum-block code {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    line-height: 1.5;
+    color: var(--text);
+    overflow-wrap: anywhere;
+  }
+  .checksum-block p { margin: 0.5rem 0 0; font-size: 0.8rem; color: var(--text-dim); }
+  .download-filename { color: var(--text-muted); font-size: 0.85rem; overflow-wrap: anywhere; }
+  @media (max-width: 640px) {
+    .release-verified { padding: 0.9rem; gap: 0.6rem; }
+    .checksum-block code { font-size: 0.72rem; }
+  }
 </style>

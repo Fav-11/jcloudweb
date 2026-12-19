@@ -10,26 +10,21 @@ import { Laptop, Smartphone, Cloud, ShieldCheck, Check } from '@lucide/astro';
 ---
 
 <MainLayout title={siteConfig.name} description={siteConfig.description}>
-  <section class="hero" style="padding: 72px 0 48px 0;">
+  <section class="hero home-hero">
     <div class="container">
       <div class="hero-grid">
         <div class="hero-content" data-reveal>
           <p class="eyebrow" style="margin-bottom: 16px;">Personal file access</p>
-          <h1 style="font-size: 3rem; line-height: 1.15; margin-bottom: 16px;">Your computer.<br>Your files.<br>Your cloud.</h1>
-          <p style="font-size: 1.25rem; color: var(--text-muted); max-width: 460px; margin: 0 0 24px 0;">Access and manage your personal files remotely using your own Windows computer as your storage source. Your files stay on your machine — J-Cloud never hosts them.</p>
+          <h1 class="hero-title" style="line-height: 1.15; margin-bottom: 16px;">Your computer.<br>Your files.<br>Your cloud.</h1>
+          <p class="hero-lead" style="color: var(--text-muted); max-width: 460px; margin: 0 0 24px 0;">Access and manage your personal files remotely using your own Windows computer as your storage source. Your files stay on your machine — J-Cloud never hosts them.</p>
           <div style="display: flex; flex-direction: column; gap: 12px; align-items: flex-start;">
             <DownloadButton compact />
             <a class="button button-secondary" href="/how-it-works" style="text-decoration:none;">Explore J-Cloud <span aria-hidden="true">→</span></a>
           </div>
-          <div style="margin-top: 28px; display: flex; gap: 16px; align-items: center; color: var(--text-dim); font-size: 0.9rem;">
-            <div style="width: 36px; height: 36px; border-radius: 50%; background: var(--surface-2); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; color: var(--accent);"><Laptop size={20} aria-hidden="true" /></div>
-            <span>Windows Server</span>
-            <span style="color: var(--text-dim);">•</span>
-            <div style="width: 36px; height: 36px; border-radius: 50%; background: var(--surface-2); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; color: var(--accent);"><Smartphone size={20} aria-hidden="true" /></div>
-            <span>Flutter Android app</span>
-            <span style="color: var(--text-dim);">•</span>
-            <div style="width: 36px; height: 36px; border-radius: 50%; background: var(--surface-2); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; color: var(--accent);"><Cloud size={20} aria-hidden="true" /></div>
-            <span>Online control backend</span>
+          <div class="hero-meta">
+            <span class="hero-meta-item"><span class="hero-meta-icon"><Laptop size={20} aria-hidden="true" /></span>Windows Server</span>
+            <span class="hero-meta-item"><span class="hero-meta-icon"><Smartphone size={20} aria-hidden="true" /></span>Flutter Android app</span>
+            <span class="hero-meta-item"><span class="hero-meta-icon"><Cloud size={20} aria-hidden="true" /></span>Online control backend</span>
           </div>
         </div>
         <div class="hero-visual" data-reveal style="--delay: 0.1s;">
@@ -41,7 +36,7 @@ import { Laptop, Smartphone, Cloud, ShieldCheck, Check } from '@lucide/astro';
     </div>
   </section>
 
-  <section class="section" style="padding-top: 48px;">
+  <section class="section home-section">
     <div class="container">
       <div class="section-heading centered" data-reveal>
         <p class="eyebrow">How J-Cloud works</p>
@@ -62,7 +57,7 @@ import { Laptop, Smartphone, Cloud, ShieldCheck, Check } from '@lucide/astro';
     </div>
   </section>
 
-  <section class="section" style="padding-top: 48px;">
+  <section class="section home-section">
     <div class="container">
       <div class="section-heading centered" data-reveal>
         <p class="eyebrow">Architecture</p>
@@ -73,7 +68,7 @@ import { Laptop, Smartphone, Cloud, ShieldCheck, Check } from '@lucide/astro';
     </div>
   </section>
 
-  <section class="section" style="padding-top: 48px;">
+  <section class="section home-section">
     <div class="container">
       <div class="section-heading centered" data-reveal>
         <p class="eyebrow">Key features</p>
@@ -93,7 +88,7 @@ import { Laptop, Smartphone, Cloud, ShieldCheck, Check } from '@lucide/astro';
     </div>
   </section>
 
-  <section class="section" style="padding-top: 48px; background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);">
+  <section class="section home-section" style="background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);">
     <div class="container">
       <div class="section-heading centered" data-reveal>
         <p class="eyebrow">Simple, transparent pricing</p>
@@ -113,12 +108,31 @@ import { Laptop, Smartphone, Cloud, ShieldCheck, Check } from '@lucide/astro';
     { question: 'Does J-Cloud store my files in its own cloud?', answer: 'No. Your files remain on your own Windows computer. J-Cloud’s online backend stores only service metadata such as accounts, device registrations and subscription entitlements.' },
     { question: 'What is the Windows Server for?', answer: 'It is the application you install on your Windows computer. It reaches your local files, handles pairing and sessions, and lets your phone browse and manage them.' },
     { question: 'Is remote access free?', answer: 'No. Remote connectivity through the J-Cloud relay (with Cloudflare Quick Tunnel as a fallback) is a Premium-only feature.' },
-    { question: 'Where do I get the Windows installer?', answer: 'The installer is distributed through GitHub Releases. The download page links directly to the verified release asset once the repository is configured.' },
+    { question: 'Where do I get the Windows installer?', answer: 'The installer is distributed through GitHub Releases. The download page links directly to the latest verified release asset.' },
     { question: 'Which platforms are supported?', answer: 'The Windows Server runs on Windows. The client is a Flutter application for Android. Local access works over LAN; remote access requires Premium.' },
   ]} heading="Frequently asked questions" />
 </MainLayout>
 
 <style>
-  .hero-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center; }
-  @media (max-width: 768px) { .hero-grid { grid-template-columns: 1fr; gap: 2rem; } .hero h1 { font-size: 2.25rem; } }
+  .home-hero { padding: 72px 0 48px; }
+  .hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 3rem; align-items: center; }
+  .hero-title { font-size: 3rem; }
+  .hero-lead { font-size: 1.25rem; }
+  .hero-meta { margin-top: 28px; display: flex; align-items: center; gap: 16px; color: var(--text-dim); font-size: 0.9rem; }
+  .hero-meta-item { display: inline-flex; align-items: center; gap: 10px; }
+  .hero-meta-item + .hero-meta-item::before { content: '•'; color: var(--text-dim); margin-right: 6px; }
+  .hero-meta-icon { width: 36px; height: 36px; border-radius: 50%; background: var(--surface-2); border: 1px solid var(--border); display: inline-flex; align-items: center; justify-content: center; color: var(--accent); flex: none; }
+  .home-section { padding-top: 48px; }
+  @media (max-width: 900px) {
+    .hero-grid { grid-template-columns: 1fr; gap: 2rem; }
+  }
+  @media (max-width: 640px) {
+    .home-hero { padding: 32px 0 40px; }
+    .hero-title { font-size: clamp(2rem, 9vw, 2.6rem); }
+    .hero-lead { font-size: 1.08rem; }
+    .hero-meta { flex-direction: column; align-items: flex-start; gap: 10px; margin-top: 22px; }
+    .hero-meta-item { font-size: 0.88rem; }
+    .hero-meta-item + .hero-meta-item::before { display: none; }
+    .home-section { padding-top: 32px; }
+  }
 </style>

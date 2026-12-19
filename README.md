@@ -58,13 +58,15 @@ npm run check
 npm run deploy:cloudflare
 ```
 
-## Configuration you must complete before publication
+## Configuration
 
 ### 1. GitHub Releases download integration (`src/config/downloads.js`)
 
-The Windows Server installer must remain hosted on GitHub Releases. The website
-never hosts a copy of the installer. Populate `src/config/downloads.js` with a
-verified public GitHub repository and release asset:
+The Windows Server installer is hosted on GitHub Releases. The website never
+hosts a copy of the installer. The current configuration points to the public
+`Fav-11/jcloudweb` repository and its verified `v1.0.0` release, including the
+installer URL and SHA-256 digest. To publish a new installer, update that file
+with the new version, asset URL, release date, and checksum:
 
 ```js
 export const downloads = {
@@ -76,6 +78,7 @@ export const downloads = {
     releasesUrl: 'https://github.com/YOUR_GITHUB_OWNER/YOUR_GITHUB_REPO/releases',
   },
   latestReleaseUrl: 'https://github.com/YOUR_GITHUB_OWNER/YOUR_GITHUB_REPO/releases/latest',
+  releaseUrl: 'https://github.com/YOUR_GITHUB_OWNER/YOUR_GITHUB_REPO/releases/tag/v1.0.0',
   directInstallerUrl: 'https://github.com/YOUR_GITHUB_OWNER/YOUR_GITHUB_REPO/releases/download/v1.0.0/J-Cloud-Setup.exe',
   installerFilename: 'J-Cloud-Setup.exe',
   displayVersion: '1.0.0',
@@ -93,9 +96,11 @@ export const downloads = {
 };
 ```
 
-Until this is configured, the download button shows
-"Installer awaiting verification" and no download link is active — this is
-intentional and prevents distribution of an unverified installer.
+The download button is only active when `verificationStatus` is `'verified'`
+and the required release fields are populated. Otherwise the page shows
+"Installer awaiting verification" and no download link, which prevents
+distribution of an unverified installer. The release page also displays the
+SHA-256 digest so users can check the downloaded file.
 
 ### 2. Legal operator details (`src/config/legal.js`)
 

@@ -3,12 +3,12 @@ export const siteConfig = {
   title: 'J-Cloud — Your computer. Your files. Your cloud.',
   description:
     'Access and manage your personal files remotely using your own Windows computer as your storage source.',
-  siteUrl: 'https://j-cloud.example',
+  siteUrl: 'https://jcloudweb.jtechcloud.workers.dev',
   locale: 'en_NG',
   language: 'en-NG',
   themeColor: '#090909',
   repositoryNotice:
-    'The official repository and signed release asset must be configured before this site is published.',
+    'Windows installers are distributed through the official public GitHub Releases page.',
 };
 
 export const primaryNavigation = [

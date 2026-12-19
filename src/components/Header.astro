@@ -33,7 +33,9 @@ const isCurrent = (href: string) => currentPath === href || (href !== '/' && cur
     </nav>
     <div class="header-actions">
       <a class="button button-quiet header-support" href="/support">Support</a>
-      <a class="button button-primary button-small" href="/download">Download for Windows</a>
+      <a class="button button-primary button-small" href="/download" aria-label="Download J-Cloud for Windows">
+        <span class="cta-long">Download for Windows</span><span class="cta-short">Download</span>
+      </a>
       <button class="mobile-toggle" type="button" aria-label="Open navigation" aria-expanded="false" data-mobile-toggle>
         <span></span><span></span><span></span>
       </button>

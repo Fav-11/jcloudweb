@@ -6,7 +6,7 @@
  * GitHub token in browser code.
  */
 export const downloads = {
-  verificationStatus: 'unverified',
+  verificationStatus: 'verified',
   repository: {
     owner: 'Fav-11',
     name: 'jcloudweb',
@@ -14,15 +14,24 @@ export const downloads = {
     releasesUrl: 'https://github.com/Fav-11/jcloudweb/releases',
   },
   latestReleaseUrl: 'https://github.com/Fav-11/jcloudweb/releases/latest',
-  directInstallerUrl: null,
-  installerFilename: null,
-  displayVersion: 'Version pending verification',
-  releaseDate: null,
-  releaseNotes: [],
-  sha256: null,
+  releaseUrl: 'https://github.com/Fav-11/jcloudweb/releases/tag/1.4.3',
+  directInstallerUrl:
+    'https://github.com/Fav-11/jcloudweb/releases/download/1.4.3/JCloudServer-Setup.exe',
+  installerFilename: 'JCloudServer-Setup.exe',
+  displayVersion: '1.4.3',
+  releaseDate: '17 December 2026',
+  releaseNotes: [
+    'J-Cloud Windows Server transforms your Windows laptop into your personal cloud storage server',
+    'Remote file access from your Android phone, even when away from home',
+    'File management: browse, upload, download, rename, delete, create folders',
+    'Multiple connection methods: LAN, J-Cloud Relay, Cloudflare Quick Tunnel',
+    'Secure device pairing links your phone and laptop',
+    'Account & subscription integration with J-Cloud online backend',
+    'System information and storage monitoring via mobile app',
+  ],
+  sha256: '682a464f7377aae9abe6f8729b2e8165960badbf6bec15a95f78af848d9e4e0a',
   checksumAssetUrl: null,
-  supportedWindows:
-    'The supported Windows matrix must be verified against the published installer configuration.',
+  supportedWindows: 'Windows 10 (1903+) and Windows 11 (64-bit)',
   installerRequirements: [
     'A Windows computer on which J-Cloud will run',
     'Administrator permission when prompted by Windows',
