@@ -14,12 +14,12 @@ export const downloads = {
     releasesUrl: 'https://github.com/Fav-11/jcloudweb/releases',
   },
   latestReleaseUrl: 'https://github.com/Fav-11/jcloudweb/releases/latest',
-  releaseUrl: 'https://github.com/Fav-11/jcloudweb/releases/tag/1.4.3',
+  releaseUrl: 'https://github.com/Fav-11/jcloudweb/releases/tag/1.4.4',
   directInstallerUrl:
-    'https://github.com/Fav-11/jcloudweb/releases/download/1.4.3/JCloudServer-Setup.exe',
+    'https://github.com/Fav-11/jcloudweb/releases/download/1.4.4/JCloudServer-Setup.exe',
   installerFilename: 'JCloudServer-Setup.exe',
-  displayVersion: '1.4.3',
-  releaseDate: '17 December 2026',
+  displayVersion: '1.4.4',
+  releaseDate: '19 December 2026',
   releaseNotes: [
     'J-Cloud Windows Server transforms your Windows laptop into your personal cloud storage server',
     'Remote file access from your Android phone, even when away from home',
@@ -29,7 +29,7 @@ export const downloads = {
     'Account & subscription integration with J-Cloud online backend',
     'System information and storage monitoring via mobile app',
   ],
-  sha256: '682a464f7377aae9abe6f8729b2e8165960badbf6bec15a95f78af848d9e4e0a',
+  sha256: 'e22a2a953fba344b4f9e5700b4b22347941551664c8a1d66652e044021ce8323',
   checksumAssetUrl: null,
   supportedWindows: 'Windows 10 (1903+) and Windows 11 (64-bit)',
   installerRequirements: [
