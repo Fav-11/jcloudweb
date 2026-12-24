@@ -24,9 +24,12 @@ const isCurrent = (href: string) => currentPath === href || (href !== '/' && cur
       <details class="nav-menu">
         <summary>Legal</summary>
         <div class="nav-popover nav-popover-wide">
-          <a href="/legal"><strong>Legal & Policies</strong><span>Draft policies and operational terms.</span></a>
+          <a href="/legal"><strong>Legal & Policies</strong><span>All policies and operational terms.</span></a>
           <a href="/legal/privacy-policy"><strong>Privacy</strong><span>Data handling and user rights.</span></a>
           <a href="/legal/terms-of-service"><strong>Terms</strong><span>The agreement governing use of J-Cloud.</span></a>
+          <a href="/legal/acceptable-use-policy"><strong>Acceptable use</strong><span>Prohibited conduct and enforcement.</span></a>
+          <a href="/legal/payment-and-subscription-policy"><strong>Payment & subscription</strong><span>Plans, prices, trial and limits.</span></a>
+          <a href="/legal/refund-and-cancellation-policy"><strong>Refunds & cancellation</strong><span>Cancellation, expiry and refunds.</span></a>
         </div>
       </details>
       <a href="/about" class:list={{ active: isCurrent('/about') }}>About</a>
@@ -50,6 +53,12 @@ const isCurrent = (href: string) => currentPath === href || (href !== '/' && cur
       <a href="/legal">Legal & Policies</a>
       <a href="/legal/privacy-policy">Privacy Policy</a>
       <a href="/legal/terms-of-service">Terms of Service</a>
+      <a href="/legal/acceptable-use-policy">Acceptable Use Policy</a>
+      <a href="/legal/payment-and-subscription-policy">Payment & Subscription Policy</a>
+      <a href="/legal/refund-and-cancellation-policy">Refund & Cancellation Policy</a>
+      <a href="/legal/eula">End User Licence Agreement</a>
+      <a href="/legal/security-policy">Security & Disclosure Policy</a>
+      <a href="/legal/complaints">Complaints Procedure</a>
       <a class="button button-primary" href="/download">Download for Windows</a>
     </nav>
   </div>

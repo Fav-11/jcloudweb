@@ -19,9 +19,9 @@ import { ShieldCheck, Laptop, Smartphone } from '@lucide/astro';
       <div class="grid-3" style="gap: 1.25rem;" data-reveal>
         <PricingCard name="Free" price="0" cadence="/mo" summary="Local LAN access, one laptop." benefits={['Local network file access', 'File browse, upload, download, rename, delete', 'One paired laptop', 'Windows Server included']} excluded={['Remote access outside LAN', 'J-Cloud relay', 'Priority support']} />
         <PricingCard name="Basic" price="499" cadence="/mo" summary="Local access for multiple devices." benefits={['Local network file access', 'File browse, upload, download, rename, delete', 'Multiple paired devices', 'Standard support']} excluded={['Remote access outside LAN', 'J-Cloud relay', 'Priority support']} featured />
-        <PricingCard name="Premium" price="999" cadence="/mo" summary="Remote access from anywhere." benefits={['Local network file access', 'Remote access via J-Cloud relay', 'Multiple paired devices', 'Priority support', 'Subscription management']} excluded={[]} />
+        <PricingCard name="Premium" price="1500" cadence="/mo" summary="Remote access from anywhere." benefits={['Local network file access', 'Remote access via J-Cloud relay', 'Multiple paired devices', 'Priority support', 'Subscription management']} excluded={[]} />
       </div>
-      <p style="text-align: center; color: var(--text-dim); font-size: 0.9rem; margin-top: 1rem;">Pricing is draft and must be confirmed against the online backend before publication. Remote connectivity uses the J-Cloud relay with Cloudflare Quick Tunnel as a fallback (Premium only).</p>
+      <p style="text-align: center; color: var(--text-dim); font-size: 0.9rem; margin-top: 1rem;">Pricing is draft and must be confirmed against the online backend before publication. Remote connectivity uses the J-Cloud relay with Cloudflare Quick Tunnel as a fallback (Premium only). See the <a href="/legal/payment-and-subscription-policy">Payment & Subscription Policy</a> and <a href="/legal/refund-and-cancellation-policy">Refund & Cancellation Policy</a>.</p>
     </div>
   </section>
 
@@ -50,7 +50,7 @@ import { ShieldCheck, Laptop, Smartphone } from '@lucide/astro';
   <FAQ items={[
     { question: 'Is the Windows Server free?', answer: 'Yes. Downloading and installing the J-Cloud Windows Server is free. Subscriptions apply to remote access and device limits.' },
     { question: 'What does Premium include?', answer: 'Premium adds remote access to your files from anywhere through the J-Cloud relay (with Cloudflare Quick Tunnel as a fallback), multiple paired devices, and priority support.' },
-    { question: 'Can I change or cancel my plan?', answer: 'Yes. Subscription changes and cancellations are managed through the online backend. See the Payment & Subscription Policy and Refund & Cancellation Policy.' },
+    { question: 'Can I change or cancel my plan?', answer: 'Premium ends at the end of its paid term. There is no automatic cancellation or refund button in the app yet. See the Payment & Subscription Policy and the Refund & Cancellation Policy for the current process.' },
     { question: 'Are prices final?', answer: 'No. The amounts shown are draft figures and must be confirmed against the online backend before publication.' },
   ]} heading="Questions about pricing" />
 </MainLayout>

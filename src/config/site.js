@@ -3,7 +3,7 @@ export const siteConfig = {
   title: 'J-Cloud — Your computer. Your files. Your cloud.',
   description:
     'Access and manage your personal files remotely using your own Windows computer as your storage source.',
-  siteUrl: 'https://jcloudweb.jtechcloud.workers.dev',
+  siteUrl: 'https://jcloudtech.bid',
   locale: 'en_NG',
   language: 'en-NG',
   themeColor: '#090909',

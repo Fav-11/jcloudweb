@@ -1,0 +1,56 @@
+---
+import LegalLayout from '../../layouts/LegalLayout.astro';
+import { legalConfig } from '../../config/legal.js';
+
+const sections = [
+  {
+    title: 'Purpose',
+    paragraphs: [
+      'This Cookie & Website Technologies Notice explains how the J-Cloud website uses cookies, browser storage and similar technologies. It is part of the Terms of Service and should be read with the Privacy Policy.',
+    ],
+  },
+  {
+    title: 'Current website technologies',
+    paragraphs: [
+      'The public J-Cloud website is a static site hosted on Cloudflare Workers.',
+      'Based on the current website source, the site does not set cookies and does not use analytics, advertising or behavioural tracking scripts.',
+      'The site does not use localStorage or sessionStorage for tracking.',
+      'The site uses a small inline script for navigation and display behaviour. That script does not store personal data or track you.',
+    ],
+  },
+  {
+    title: 'Infrastructure providers',
+    paragraphs: [
+      'Cloudflare, as the hosting and network provider, may process standard technical request data such as IP address, user agent, timestamp and requested page to deliver the site and protect it from abuse. This is infrastructure processing, not advertising.',
+      'If you follow a link to another site (for example GitHub Releases, Paystack, Google or Microsoft), that site may use its own cookies and tracking under its own policies.',
+    ],
+  },
+  {
+    title: 'Analytics and advertising',
+    paragraphs: [
+      'J-Cloud does not currently use advertising cookies, behavioural advertising or analytics profiles.',
+      'If optional analytics or advertising technologies are added later, we will update this Notice and obtain any consent required by law before they are used.',
+    ],
+  },
+  {
+    title: 'Managing cookies',
+    paragraphs: [
+      'You can manage or block cookies in your browser settings. Because the J-Cloud website currently sets no cookies, blocking cookies should not affect normal browsing of the site.',
+    ],
+  },
+  {
+    title: 'Changes and contact',
+    paragraphs: [
+      'We may update this Notice. The latest version is published on this website with a new last-updated date.',
+      `Questions: ${legalConfig.privacyEmail} or ${legalConfig.supportEmail}.`,
+    ],
+  },
+];
+
+export const prerender = true;
+---
+<LegalLayout
+  title="Cookie & Website Technologies Notice"
+  description="Storage and tracking technologies used by the J-Cloud website."
+  sections={sections}
+/>

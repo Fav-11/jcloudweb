@@ -2,7 +2,7 @@
 import MainLayout from '../layouts/MainLayout.astro';
 import { downloads, isReleaseVerified } from '../config/downloads.js';
 import DownloadButton from '../components/DownloadButton.astro';
-import { Download, ExternalLink, GitBranch, Clock, Info, ShieldCheck, FileArchive } from '@lucide/astro';
+import { Download, GitBranch, Clock, Info, ShieldCheck, FileArchive } from '@lucide/astro';
 ---
 
 <MainLayout title="Download J-Cloud Windows Server" description="Download the official J-Cloud Windows Server installer from GitHub Releases.">
@@ -29,19 +29,7 @@ import { Download, ExternalLink, GitBranch, Clock, Info, ShieldCheck, FileArchiv
               <ShieldCheck size={20} aria-hidden="true" />
               <div>
                 <strong>Verified public release</strong>
-                <p>Downloaded directly from GitHub Releases. The installer's SHA-256 digest matches the value published by GitHub.</p>
-                {downloads.sha256 && (
-                  <div class="checksum-block">
-                    <span class="checksum-label">SHA-256 checksum</span>
-                    <code>{downloads.sha256}</code>
-                    <p>
-                      Compare this value after downloading.
-                      {downloads.releaseUrl && (
-                        <> <a href={downloads.releaseUrl} target="_blank" rel="noopener">View release on GitHub <ExternalLink size={12} aria-hidden="true" /></a></>
-                      )}
-                    </p>
-                  </div>
-                )}
+                <p>Downloaded directly from GitHub Releases.</p>
               </div>
             </div>
           ) : (
@@ -100,8 +88,7 @@ import { Download, ExternalLink, GitBranch, Clock, Info, ShieldCheck, FileArchiv
           <p style="color: var(--text-dim); font-size: 0.9rem; margin: 0;">Release notes will appear here once a verified release is configured.</p>
         )}
         <p style="color: var(--text-dim); font-size: 0.85rem; margin-top: 0.75rem;">
-          {downloads.releaseUrl && (<><a href={downloads.releaseUrl} target="_blank" rel="noopener">Release v{downloads.displayVersion} <ExternalLink size={14} aria-hidden="true" style="margin-left: 4px;" /></a><span aria-hidden="true"> · </span></>)}
-          Full release history: {downloads.repository.releasesUrl ? (<a href={downloads.repository.releasesUrl} target="_blank" rel="noopener">GitHub Releases <ExternalLink size={14} aria-hidden="true" style="margin-left: 4px;" /></a>) : (<span style="color: var(--text-dim);">not yet configured</span>)}
+          Current version: {downloads.displayVersion} · Released {downloads.releaseDate}
         </p>
       </div>
     </div>

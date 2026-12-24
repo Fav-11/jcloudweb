@@ -1,0 +1,89 @@
+---
+import LegalLayout from '../../layouts/LegalLayout.astro';
+import { legalConfig } from '../../config/legal.js';
+
+const sections = [
+  {
+    title: 'Purpose and consumer rights',
+    paragraphs: [
+      'This Refund & Cancellation Policy explains how cancellation, expiry and refunds work for J-Cloud. It is part of the Terms of Service.',
+      'Nothing in this Policy removes any right you have under the Nigerian Consumer Protection Act, the Federal Competition and Consumer Protection Act, or other mandatory law that applies to you.',
+    ],
+  },
+  {
+    title: 'Cancellation',
+    paragraphs: [
+      'There is currently no automated cancellation or refund button in the app or the online backend. [Owner to confirm whether a cancellation endpoint will be added.]',
+      'To cancel or to ask that a plan not be renewed, contact jtech.gbl@gmail.com from your account email and give your payment reference.',
+      'Cancellation stops any future purchase you requested. It does not automatically refund a completed purchase.',
+      'Premium access ends at the end of the paid term. The backend does not auto-charge unless the checkout states otherwise. [Owner to confirm the Paystack auto-renew setting.]',
+      'Basic is a one-time purchase and does not renew.',
+      'A trial simply ends at expiry and needs no cancellation.',
+    ],
+  },
+  {
+    title: 'Effect of expiry',
+    paragraphs: [
+      'When Premium or a trial expires, Premium features and remote relay access end. The account returns to Basic if Basic is owned, or to Locked if not.',
+      'Expiry does not delete your account or your files.',
+    ],
+  },
+  {
+    title: 'Refund requests',
+    paragraphs: [
+      'To request a refund, contact [Insert support contact email] with: your account email, the Paystack payment reference, the plan, the amount and the reason for the request.',
+      'We may ask for information to verify the payment and identity.',
+      'We will review each request fairly. A refund is considered when a user pays and does not receive the required services. The list below reflects this policy.',
+    ],
+    items: [
+      'Duplicate charge for the same plan.',
+      'Payment taken but the plan was not activated after verification.',
+      'Unauthorised charge reported promptly.',
+      'A charge made in error by the user, where the plan has not been used, considered case by case.',
+      'Requests outside the above may be refused unless the law requires a refund.',
+      'Refunds are not automatic for a change of mind after a plan has been used, unless the law requires otherwise.',
+    ],
+  },
+  {
+    title: 'How refunds are paid',
+    paragraphs: [
+      'Approved refunds are returned through Paystack to the original payment method where Paystack supports it, or by another lawful method agreed with you.',
+      'Refund processing time: 7 to 10 business days after approval, plus your bank\'s time.',
+      'A refund ends the related plan access unless we agree otherwise. The backend may reflect the change when the refund is recorded.',
+    ],
+  },
+  {
+    title: 'Paid-but-refused payments',
+    paragraphs: [
+      'If Paystack confirms a payment but the backend refuses to grant the plan, the payment is recorded for review. The account may receive a payment-review notification. Contact support with the reference so we can grant the plan or refund the payment.',
+    ],
+  },
+  {
+    title: 'Chargebacks and disputes',
+    paragraphs: [
+      'If you raise a chargeback or dispute with your bank or card issuer, the payment provider may reverse the payment and we may suspend the related entitlement while the dispute is open.',
+      'Please contact us first so we can try to resolve the issue.',
+    ],
+  },
+  {
+    title: 'Complaints',
+    paragraphs: [
+      'If you are not satisfied with our decision, use the Complaints Procedure at jtech.gbl@gmail.com. You may also contact the Federal Competition and Consumer Protection Commission (FCCPC).',
+    ],
+  },
+  {
+    title: 'Contact',
+    paragraphs: [
+      `Support: ${legalConfig.supportEmail}`,
+      `Complaints: ${legalConfig.complaintsEmail}`,
+    ],
+  },
+];
+
+export const prerender = true;
+---
+<LegalLayout
+  title="Refund & Cancellation Policy"
+  description="Cancellation, expiry, refunds and payment disputes."
+  sections={sections}
+/>

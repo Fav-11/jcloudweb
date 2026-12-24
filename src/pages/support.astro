@@ -48,7 +48,7 @@ import { ShieldCheck, Mail, GitBranch, HelpCircle } from '@lucide/astro';
           </div>
           <div style="display: flex; align-items: center; gap: 10px;">
             <ShieldCheck size={18} aria-hidden="true" />
-            <span>Security: <strong>{legalConfig.securityEmail}</strong></span>
+            <span>Security: <strong>{legalConfig.securityEmail}</strong> (<a href="/legal/security-policy">Security & Disclosure Policy</a>)</span>
           </div>
           <div style="display: flex; align-items: center; gap: 10px;">
             <HelpCircle size={18} aria-hidden="true" />
@@ -56,7 +56,7 @@ import { ShieldCheck, Mail, GitBranch, HelpCircle } from '@lucide/astro';
           </div>
           <div style="display: flex; align-items: center; gap: 10px;">
             <GitBranch size={18} aria-hidden="true" />
-            <span>Complaints: <strong>{legalConfig.complaintsEmail}</strong></span>
+            <span>Complaints: <strong>{legalConfig.complaintsEmail}</strong> (<a href="/legal/complaints">Complaints Procedure</a>)</span>
           </div>
         </div>
         <p style="color: var(--text-dim); font-size: 0.85rem; margin-top: 1rem;">Contact fields are placeholders until operator details are configured in src/config/legal.js.</p>

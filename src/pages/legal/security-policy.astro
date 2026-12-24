@@ -1,0 +1,75 @@
+---
+import LegalLayout from '../../layouts/LegalLayout.astro';
+import { legalConfig } from '../../config/legal.js';
+
+const sections = [
+  {
+    title: 'Purpose',
+    paragraphs: [
+      'We welcome reports of security problems in J-Cloud. This policy explains how to report a problem, what is in scope and how we handle reports.',
+    ],
+  },
+  {
+    title: 'How to report',
+    paragraphs: [
+      'Send reports to jfavourr11@gmail.com.',
+      'Include enough detail to reproduce the issue: the affected part of the service, the steps, the impact and any proof of concept. Do not include other users\' personal data.',
+      'Please do not open a public issue for a security problem before we have had a reasonable chance to fix it.',
+    ],
+  },
+  {
+    title: 'Scope',
+    items: [
+      'J-Cloud online control backend and its public API.',
+      'J-Cloud Windows Server.',
+      'J-Cloud Android application.',
+      'J-Cloud website.',
+      'Relay authentication, session and revocation integration.',
+      'Pairing, token handling and device revocation logic.',
+    ],
+    paragraphs: [
+      'Out of scope: problems that need physical access to a device you do not own, social engineering, denial-of-service testing, spam, and reports from automated scanners without a working proof of concept.',
+    ],
+  },
+  {
+    title: 'Good-faith research and safe harbour',
+    paragraphs: [
+      'We will not take legal action against you for security research that is carried out in good faith and follows this policy.',
+      'You must not access, change, delete or disclose another person\'s data or account; must not disrupt the service or other users; must not use social engineering or physical attacks; and must stop and report as soon as you confirm a vulnerability.',
+      'Safe harbour applies only where the law allows it. [Legal adviser to confirm the exact safe-harbour wording under Nigerian law.]',
+    ],
+  },
+  {
+    title: 'What we will do',
+    items: [
+      'Acknowledge your report within 3 business days.',
+      'Assess the report and keep you updated on material progress.',
+      'Tell you when the issue is fixed, where reasonable and lawful.',
+      'Credit you for the report if you wish, unless you prefer to stay anonymous.',
+    ],
+    paragraphs: [
+      'At present, J-Cloud does not offer a paid bug bounty. This policy will be updated if a bounty programme is added.',
+    ],
+  },
+  {
+    title: 'Report handling and privacy',
+    paragraphs: [
+      'We handle report details as confidential security information and use them only to assess and fix the issue. We may share limited details with providers or authorities where necessary to fix the issue or where required by law.',
+    ],
+  },
+  {
+    title: 'Contact',
+    paragraphs: [
+      `Security reports: ${legalConfig.securityEmail}`,
+      `General support: ${legalConfig.supportEmail}`,
+    ],
+  },
+];
+
+export const prerender = true;
+---
+<LegalLayout
+  title="Security & Vulnerability Disclosure Policy"
+  description="How to report a security problem and what is in scope."
+  sections={sections}
+/>

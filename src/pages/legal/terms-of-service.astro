@@ -4,55 +4,175 @@ import { legalConfig } from '../../config/legal.js';
 
 const sections = [
   {
-    title: 'Agreement',
+    title: 'Agreement and scope',
     paragraphs: [
-      'These Terms of Service (“Terms”) govern your use of the J-Cloud service, including the Windows Server, the Android application and the online control backend. By installing or using J-Cloud you agree to these Terms and the End User Licence Agreement.',
-      'If you do not agree, do not install or use the service.',
+      'These Terms of Service ("Terms") govern your use of the J-Cloud service: the Windows Server, the Android application, the online control backend, the relay service and the J-Cloud website.',
+      'These Terms incorporate the Privacy Policy, the Acceptable Use Policy, the Payment & Subscription Policy, the Refund & Cancellation Policy, the Cookie & Website Technologies Notice and the End User Licence Agreement ("EULA").',
+      'If a document conflicts with these Terms, these Terms control to the extent permitted by law, then the specific policy, then the EULA.',
+      'By installing, accessing or using J-Cloud, you agree to these Terms. If you do not agree, do not install or use the service.',
     ],
   },
   {
     title: 'Eligibility',
     items: [
-      'You must be at least 13 years old (or the applicable minimum age in your jurisdiction).',
-      'You must have the right to install software on the Windows computer where the server runs.',
-      'Use of the service is subject to these Terms and applicable Nigerian law.',
+      'You must be at least 13 years old, or the minimum age in your jurisdiction.',
+      'You must be able to enter a binding contract under the law that applies to you.',
+      'You must have the right to install software on the Windows computer that runs the Server.',
+      'You must provide accurate account information and keep it current.',
+      'If you are 13 to 17, you should use the service only with the involvement of a parent or guardian where required by law.',
+      'The service does not currently collect a birth date or verify age. The minimum age is 13, consistent with the Nigeria Data Protection Act 2023 definition of a child.'
     ],
   },
   {
-    title: 'Your responsibilities',
+    title: 'Licence and your responsibilities',
+    paragraphs: [
+      'Subject to these Terms and the EULA, we grant you a personal, limited, non-exclusive, non-transferable and revocable licence to install and use the J-Cloud software.',
+      'This licence does not transfer ownership of the software. Third-party open-source components remain under their own licences. See the EULA and the published licence notices.',
+    ],
     items: [
       'Keep your account credentials secure.',
-      'Only pair devices you own or are authorized to manage.',
+      'Pair only devices you own or are authorised to manage.',
+      'Tell us promptly at [Insert security contact email] if you suspect account compromise or unauthorised device access.',
+      'Use the service only as permitted by law and the Acceptable Use Policy.',
+      'Do not misuse the service or attempt to bypass its limits, security or authentication.',
+    ],
+  },
+  {
+    title: 'Account and security',
+    paragraphs: [
+      'You are responsible for activity performed under your account, unless caused by our breach. You can revoke devices, end phone sessions, change your password and delete your account in the app.',
+      'We may use email and device checks to help secure the service. Email verification is required before activating a trial or making a purchase.',
+    ],
+  },
+  {
+    title: 'Acceptable use',
+    paragraphs: [
+      'You must comply with the Acceptable Use Policy. It lists prohibited conduct and the action we may take.',
+      'Prohibited conduct includes unlawful content, malware, unauthorised access, probing or disrupting the service, bypassing limits or security controls, resale without permission, and abusive or harmful use.',
+    ],
+  },
+  {
+    title: 'Plans, trial and payment',
+    paragraphs: [
+      'The plans offered through the online backend are Locked (no paid plan), Basic and Premium. The Payment & Subscription Policy describes the current plans, prices, limits, trial and renewal.',
+      'Current backend terms: Basic is a one-time purchase of ₦499 (Nigerian Naira) with one active laptop and a daily limit of 10 uploads and 10 downloads. Premium is ₦999 per month with no daily transfer limits and no laptop limit. A new account may activate one 7-day trial providing Premium-equivalent access. Email verification is required before trial activation or purchase.',
+      'Payments are processed by Paystack. Prices may change. A new price applies to later purchases and does not change a completed purchase.',
+      'Under the current entitlement rules, a paid Basic plan is required before a Premium upgrade. [Owner to confirm all plan wording against the pricing page and the backend before publication.]',
+    ],
+  },
+  {
+    title: 'Cancellation, expiry and refunds',
+    paragraphs: [
+      'Premium is bought for a monthly term. The backend does not charge again automatically. Premium access ends at the end of the paid term unless you make a new payment to renew.',
+      'A new Premium payment made during an active term extends the term instead of replacing it.',
+      'There is currently no automated cancellation or refund button in the app. To request cancellation or a refund, contact jtech.gbl@gmail.com. The Refund & Cancellation Policy applies.',
+      'A trial or expired plan does not delete your account or your files. Access to features that need a paid entitlement is adjusted when the plan ends.',
+      'Nothing in these Terms removes mandatory consumer rights or rights that cannot be excluded under the laws of the Federal Republic of Nigeria.',
+    ],
+  },
+  {
+    title: 'Service availability and changes',
+    paragraphs: [
+      'J-Cloud depends on your Windows laptop being powered, online and paired, and on networks and third-party providers. We do not guarantee uninterrupted, error-free or always-available service, or that any feature will remain unchanged.',
+      'We may maintain, update, change or discontinue features. Where practical and required, we will give reasonable notice of a material change.',
+      'The Windows Server and the Android app may receive updates. Sideload Android builds verify update integrity before installation. Google Play builds must not self-install updates outside Google Play rules.',
+    ],
+  },
+  {
+    title: 'Third-party services',
+    paragraphs: [
+      'J-Cloud uses or connects to third-party services, including Google sign-in, Firebase Cloud Messaging, Google Drive, Microsoft OneDrive, Paystack, Cloudflare, GitHub Releases, Supabase, FastAPI Cloud and Resend. These services are governed by their own terms and privacy policies.',
+      'If you connect Google Drive or OneDrive, the upload session goes directly from your laptop to that provider. J-Cloud does not control those providers or their availability.',
+    ],
+  },
+  {
+    title: 'Your content and files',
+    paragraphs: [
+      'You keep ownership of your files. Your files remain on your Windows laptop. J-Cloud does not host your file contents on its servers.',
+      'You are responsible for your files, for keeping backups you need, and for having the right to access, store or share each file.',
       'Do not use J-Cloud to access, store or share unlawful content.',
-      'Comply with the Acceptable Use Policy.',
     ],
   },
   {
-    title: 'Subscriptions',
+    title: 'Suspension and termination',
     paragraphs: [
-      'Remote connectivity and Premium features require an active subscription. Fees, billing and renewal are described in the Payment & Subscription Policy. J-Cloud may change pricing with notice; continued use constitutes acceptance.',
+      'We may suspend or terminate access if you breach these Terms or a policy, if there is fraud or abuse, if there is a security risk, or if a paid entitlement has not been paid or has expired. Where reasonable, we will give notice.',
+      'You may stop using the service at any time and may delete your account in the app or as described in the Privacy Policy.',
+      'When the service ends, your licence ends. Provisions that by their nature should survive will survive, including payment obligations, disclaimers, liability limits and governing law.',
     ],
   },
   {
-    title: 'Termination',
+    title: 'Account deletion',
     paragraphs: [
-      'You may cancel your subscription at any time through the online backend. J-Cloud may suspend or terminate access for breach of these Terms, fraud, or security concerns. Upon termination, your right to use the service ends immediately.',
+      'The Delete Account option in the app permanently deletes your account and revokes devices, refresh tokens, phone sessions and relay sessions, as described in the Privacy Policy.',
+      'Account deletion does not delete files stored on your Windows laptop or in local phone storage. It also does not delete copies or backups you made outside J-Cloud.',
     ],
   },
   {
-    title: 'Governing law',
+    title: 'Disclaimers',
     paragraphs: [
-      'These Terms are governed by the laws of the Federal Republic of Nigeria. Disputes are subject to the exclusive jurisdiction of the courts of Nigeria, unless applicable law provides otherwise.',
+      'To the maximum extent permitted by law, the service is provided "as is" and "as available", without implied warranties of merchantability, fitness for a particular purpose or non-infringement.',
+      'Nothing in these Terms excludes or limits any warranty, right or remedy that cannot be excluded or limited under applicable law.',
     ],
   },
   {
-    title: 'Contact',
+    title: 'Limitation of liability',
     paragraphs: [
-      `Questions should be sent to ${legalConfig.supportEmail}. Until this field is configured, use the support page instructions and do not publish this document.`,
+      'To the maximum extent permitted by law, the operator is not liable for indirect, incidental, special, consequential or punitive loss, loss of data, loss of profit, business interruption, or loss caused by your laptop, phone, network, third-party services, or unauthorised access not caused by our breach.',
+      'The total liability cap is the amount you paid to J-Cloud in the 12 months before the claim, or NGN 10,000, whichever is greater.',
+      'Nothing in these Terms limits liability for fraud, wilful misconduct, or any liability that cannot be limited by law.',
+    ],
+  },
+  {
+    title: 'Indemnity',
+    paragraphs: [
+      'To the extent permitted by law, you indemnify the operator against third-party claims that arise from your unlawful use, your breach of these Terms, or your infringement of another person\'s rights.',
+      '[Legal review required: a consumer may not be able to give this indemnity under applicable Nigerian law. The owner and legal adviser should confirm or remove this section. Nigerian consumer protection law may limit indemnity clauses in standard terms.]',
+    ],
+  },
+  {
+    title: 'Governing law and disputes',
+    paragraphs: [
+      'These Terms are governed by the laws of the Federal Republic of Nigeria.',
+      'The courts of Nigeria have jurisdiction, unless mandatory law provides otherwise.',
+      'Before starting court action, please contact us at [Insert complaints contact email] so we can try to resolve the issue. See the Complaints Procedure.',
+    ],
+  },
+  {
+    title: 'Changes to these Terms',
+    paragraphs: [
+      'We may update these Terms. The new version is published with a new effective date.',
+      'Where required by law, we will give notice of material changes. Continued use after the effective date means acceptance where the law permits.',
+    ],
+  },
+  {
+    title: 'General',
+    items: [
+      'If a provision is found invalid or unenforceable, the remaining provisions remain in effect.',
+      'A failure to enforce a provision is not a waiver.',
+      'We may assign or transfer these Terms with notice. You may assign them only with our written consent.',
+      'Notices to you may be sent by email to your account address or published on the website.',
+      'Neither party is liable for delay or failure caused by events beyond its reasonable control.',
+      'These Terms and the incorporated policies form the entire agreement about the service.',
+      'This agreement is in English.',
+    ],
+  },
+  {
+    title: 'Contact and complaints',
+    paragraphs: [
+      `Support: ${legalConfig.supportEmail}`,
+      `Privacy: ${legalConfig.privacyEmail}`,
+      `Security: ${legalConfig.securityEmail}`,
+      `Complaints: ${legalConfig.complaintsEmail}`,
+      'For privacy complaints you may also contact the Nigeria Data Protection Commission. For consumer matters you may contact the relevant consumer protection authority.',
     ],
   },
 ];
 
 export const prerender = true;
 ---
-<LegalLayout title="Terms of Service" description="The agreement governing use of the J-Cloud service." sections={sections} />
+<LegalLayout
+  title="Terms of Service"
+  description="The agreement governing use of the J-Cloud service."
+  sections={sections}
+/>

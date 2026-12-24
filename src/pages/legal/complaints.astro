@@ -1,0 +1,66 @@
+---
+import LegalLayout from '../../layouts/LegalLayout.astro';
+import { legalConfig } from '../../config/legal.js';
+
+const sections = [
+  {
+    title: 'Purpose',
+    paragraphs: [
+      'This Complaints Procedure explains how to make a complaint about J-Cloud and how we handle it. It is part of the Terms of Service and supports the Privacy Policy.',
+    ],
+  },
+  {
+    title: 'How to make a complaint',
+    paragraphs: [
+      'Send your complaint to jtech.gbl@gmail.com.',
+      'Please include your account email, the product or page concerned, what happened, the dates, any payment reference and the outcome you want.',
+      'Do not include your password, access tokens, refresh tokens or encryption keys.',
+    ],
+  },
+  {
+    title: 'What happens next',
+    items: [
+      'We will acknowledge your complaint within 7 business days.',
+      'We will review the facts and may ask for more information.',
+      'We will send a response within 30 business days, or explain if more time is needed.',
+      'If we accept that something went wrong, we will say what we will do to put it right.',
+    ],
+  },
+  {
+    title: 'Privacy complaints',
+    paragraphs: [
+      'For privacy requests and complaints, contact jtech.gbl@gmail.com. Include enough information for us to identify your account and the issue. We may ask for reasonable identity verification.',
+      'If you are not satisfied with our response, you may complain to the Nigeria Data Protection Commission or another competent data-protection authority.',
+    ],
+  },
+  {
+    title: 'Payment and consumer complaints',
+    paragraphs: [
+      'For payment issues, include the Paystack payment reference. See the Refund & Cancellation Policy.',
+      'If you are not satisfied with our final response, you may contact the Federal Competition and Consumer Protection Commission (FCCPC). Nothing in this procedure limits any legal right you have.',
+    ],
+  },
+  {
+    title: 'Security reports',
+    paragraphs: [
+      'A security vulnerability is not a complaint. Report it through the Security & Vulnerability Disclosure Policy at jfavourr11@gmail.com.',
+    ],
+  },
+  {
+    title: 'Contact',
+    paragraphs: [
+      `Complaints: ${legalConfig.complaintsEmail}`,
+      `Support: ${legalConfig.supportEmail}`,
+      `Privacy: ${legalConfig.privacyEmail}`,
+      `Security: ${legalConfig.securityEmail}`,
+    ],
+  },
+];
+
+export const prerender = true;
+---
+<LegalLayout
+  title="Complaints Procedure"
+  description="How to make a complaint and how it is handled."
+  sections={sections}
+/>

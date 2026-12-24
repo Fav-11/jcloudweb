@@ -25,10 +25,6 @@ const normalizedSections = sections.map((section: { id?: string; title: string }
         </nav>
       </aside>
       <article class="legal-document">
-        <div class="draft-notice" role="note">
-          <strong>Draft for review</strong>
-          <p>These documents are working drafts prepared for J-Cloud. They require review and approval by a qualified Nigerian legal adviser before production publication.</p>
-        </div>
         <header class="legal-header">
           <p class="eyebrow">J-Cloud legal & policies</p>
           <h1>{title}</h1>
@@ -36,6 +32,7 @@ const normalizedSections = sections.map((section: { id?: string; title: string }
           <dl class="document-meta">
             <div><dt>Effective date</dt><dd>{effective}</dd></div>
             <div><dt>Last updated</dt><dd>{updated}</dd></div>
+            <div><dt>Version</dt><dd>{legalConfig.documentVersion}</dd></div>
             <div><dt>Jurisdiction</dt><dd>{legalConfig.jurisdiction}</dd></div>
             <div><dt>Operator</dt><dd>{legalConfig.operatorName}</dd></div>
           </dl>
@@ -56,8 +53,8 @@ const normalizedSections = sections.map((section: { id?: string; title: string }
         </div>
         <section class="legal-contact">
           <h2>Contact</h2>
-          <p>Questions about this document should be sent to <strong>{legalConfig.supportEmail}</strong>. Privacy requests should be sent to <strong>{legalConfig.privacyEmail}</strong>. Until these fields are configured, use the support page instructions and do not publish this document.</p>
-          <p class="fine-print">Last updated: {updated}. {legalConfig.regulatoryStatusNotice}</p>
+          <p>Questions about this document should be sent to <strong>{legalConfig.supportEmail}</strong>. Privacy requests: <strong>{legalConfig.privacyEmail}</strong>. Security reports: <strong>{legalConfig.securityEmail}</strong>. Complaints: <strong>{legalConfig.complaintsEmail}</strong>.</p>
+          <p class="fine-print">Last updated: {updated}.</p>
         </section>
       </article>
     </div>

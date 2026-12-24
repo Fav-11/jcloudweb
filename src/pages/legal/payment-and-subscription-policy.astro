@@ -1,0 +1,94 @@
+---
+import LegalLayout from '../../layouts/LegalLayout.astro';
+import { legalConfig } from '../../config/legal.js';
+
+const sections = [
+  {
+    title: 'Purpose and scope',
+    paragraphs: [
+      'This Payment & Subscription Policy explains the J-Cloud plans, prices, trial, limits, billing, renewal and expiry. It is part of the Terms of Service.',
+      'The public plan list is served by the online backend at /api/v1/plans. The values below describe the current backend configuration. [Owner to confirm these values against the live backend and the pricing page before publication.]',
+    ],
+  },
+  {
+    title: 'Plans and current prices',
+    paragraphs: ['Currency: Nigerian Naira (NGN). Prices are shown in Naira.'],
+    items: [
+      'Locked: no paid plan. Paid features and remote access are not available until a plan is active.',
+      'Basic: ₦499 one-time purchase. One active laptop. Daily limit of 10 uploads and 10 downloads.',
+      'Premium: ₦999 per month. No daily transfer limits. No laptop limit. Remote access through the J-Cloud relay, with Cloudflare Quick Tunnel as a fallback.',
+      'Free trial: one 7-day trial per account, providing Premium-equivalent access. Trial eligibility is set when the account is created and is not reset by login or reinstall.',
+    ],
+  },
+  {
+    title: 'Plan features',
+    paragraphs: [
+      'Local network (LAN) access and remote access rules depend on the active entitlement. Remote connectivity requires Premium-equivalent access (paid Premium or an active trial).',
+      'Under the current entitlement rules, a paid Basic plan is required before a Premium upgrade. A trial or expired account is asked to buy Basic first.',
+      'Limits apply per account and per day as recorded by the online backend.',
+    ],
+  },
+  {
+    title: 'Eligibility to buy or start a trial',
+    items: [
+      'You must be signed in to your J-Cloud account.',
+      'You must verify your email address. Email verification uses a fresh Google sign-in and is checked by the backend before trial activation or payment.',
+      'Each account can activate the trial only once.',
+      'An account with an active paid Premium subscription cannot start a trial.',
+    ],
+  },
+  {
+    title: 'Payment processing',
+    paragraphs: [
+      'Payments are processed by Paystack. The backend creates a Paystack transaction for the server-controlled amount and verifies the result with Paystack. The backend does not trust the amount, plan, currency or email supplied by the client.',
+      'Paystack receives your account email and the payment amount. J-Cloud does not store full payment-card details.',
+      'A payment is recorded when verified. If Paystack confirms a payment but the backend refuses to grant the plan (for example because of a mismatch), the payment is recorded for review and the account may receive a payment-review notification.',
+    ],
+  },
+  {
+    title: 'Billing, renewal and expiry',
+    paragraphs: [
+      'Basic is a one-time purchase. It does not renew.',
+      'Premium is bought for a monthly term. The backend does not charge again automatically unless the checkout states otherwise. [Owner to confirm the Paystack auto-renew setting.]',
+      'A new Premium payment made during an unexpired Premium term extends the term instead of replacing it.',
+      'When a Premium term expires, Premium access ends and the account returns to its remaining entitlement (for example Basic or Locked). If the account has an active phone device row, a premium-ended notice may be queued.',
+      'A trial ends at its expiry time. The account then returns to its remaining entitlement.',
+      'Expiry or cancellation does not delete your account or your files.',
+    ],
+  },
+  {
+    title: 'Price changes',
+    paragraphs: [
+      'We may change prices. A new price applies to later purchases only and does not change a completed purchase, unless the law requires otherwise. Where required, we will give notice before a change takes effect.',
+    ],
+  },
+  {
+    title: 'Failed, rejected and disputed payments',
+    items: [
+      'A payment that Paystack does not confirm as successful does not activate a plan.',
+      'A paid-but-refused payment is recorded for review. You may contact support with the payment reference.',
+      'Chargebacks and disputes may be handled through Paystack and your card issuer. We may suspend entitlement while a dispute is open.',
+    ],
+  },
+  {
+    title: 'Taxes',
+    paragraphs: [
+      'Prices include or exclude taxes as stated at checkout. [Owner to confirm applicable taxes and the wording to show at checkout.]',
+    ],
+  },
+  {
+    title: 'Records and contact',
+    paragraphs: [
+      'The backend keeps payment references, amounts, currency, plan, status and timestamps for account administration and payment verification, as described in the Privacy Policy.',
+      `Questions about payments: ${legalConfig.supportEmail}. See the Refund & Cancellation Policy and the Complaints Procedure.`,
+    ],
+  },
+];
+
+export const prerender = true;
+---
+<LegalLayout
+  title="Payment & Subscription Policy"
+  description="Plans, prices, trial, limits, billing, renewal and expiry."
+  sections={sections}
+/>

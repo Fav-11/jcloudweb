@@ -1,0 +1,48 @@
+---
+import LegalLayout from '../../layouts/LegalLayout.astro';
+
+const sections = [
+  {
+    title: 'Purpose',
+    paragraphs: [
+      'This page lists the third-party providers that help operate J-Cloud and process personal data for the J-Cloud service. It should be read with the Privacy Policy.',
+      'Provider locations and contract details marked as placeholders must be confirmed by the operator against the contracts and the production configuration before publication.',
+    ],
+  },
+  {
+    title: 'Providers',
+    items: [
+      'Supabase: database hosting. Processes account, device, session, subscription and payment metadata. Location: [Insert region].',
+      'Paystack: payment processing and transaction verification. Processes email address, payment amount, currency, plan, transaction reference and status. Location: [Insert region].',
+      'Cloudflare: website hosting, network protection and Quick Tunnel. Processes website request data and tunnel metadata. Location: [Insert region].',
+      'FastAPI Cloud: hosting for the online control backend. Processes platform logs and backend data categories. Location: [Insert region].',
+      'Resend: delivers password-reset emails. Processes email address and the reset message. Location: [Insert region].',
+      'Google: Google sign-in and email verification; Firebase Cloud Messaging for push notifications; Google Drive when the user connects it. Processes Google account identifier, email verification data, push token and message data, and Google Drive file/folder data when connected. Location: [Insert region].',
+      'Microsoft: OneDrive when the user connects it. Processes Microsoft account and OneDrive file/folder data when connected. Location: [Insert region].',
+      'GitHub Releases: distributes Windows installer and Android APK files. Processes ordinary download request data. Location: [Insert region].',
+    ],
+  },
+  {
+    title: 'What stays on your devices',
+    paragraphs: [
+      'Your files stay on your Windows laptop. The J-Cloud online backend does not store file contents.',
+      'Google Drive and OneDrive access tokens stay on your phone. The upload session for a cloud save goes from your laptop directly to the provider.',
+      'Transfer history, download location and some app settings stay in app-private storage on your phone.',
+    ],
+  },
+  {
+    title: 'Safeguards and changes',
+    paragraphs: [
+      'We use contractual and technical safeguards where required when a provider processes personal data on our behalf.',
+      'We may change providers. This page will be updated when a provider changes. Where required by law, we will give notice.',
+    ],
+  },
+];
+
+export const prerender = true;
+---
+<LegalLayout
+  title="Subprocessors & Third-Party Providers"
+  description="Providers that help operate J-Cloud, what they process and where."
+  sections={sections}
+/>

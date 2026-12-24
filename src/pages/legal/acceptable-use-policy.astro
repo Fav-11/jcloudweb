@@ -1,0 +1,92 @@
+---
+import LegalLayout from '../../layouts/LegalLayout.astro';
+import { legalConfig } from '../../config/legal.js';
+
+const sections = [
+  {
+    title: 'Purpose',
+    paragraphs: [
+      'This Acceptable Use Policy explains what you must not do when you use J-Cloud. It is part of the Terms of Service.',
+      'J-Cloud is a personal file-access service. Your files stay on your Windows laptop. The online backend manages accounts, devices, subscriptions and access.',
+    ],
+  },
+  {
+    title: 'Prohibited content',
+    items: [
+      'Content that is unlawful under the law that applies to you.',
+      'Child sexual abuse material or any sexual content involving minors.',
+      'Malware, viruses, ransomware, spyware or other harmful code.',
+      'Content that infringes another person\'s intellectual property, privacy or other rights.',
+      'Content used for fraud, impersonation, harassment or threats.',
+      'Content you do not have the right to access, store or share.',
+    ],
+  },
+  {
+    title: 'Prohibited conduct',
+    items: [
+      'Accessing another person\'s account, device or files without permission.',
+      'Pairing a device you do not own or are not authorised to manage.',
+      'Probing, scanning, testing or attacking the service or its providers without written permission.',
+      'Bypassing or trying to bypass authentication, entitlement checks, daily limits, rate limits or device limits.',
+      'Disrupting, overloading or interfering with the service, relay, tunnel or other users.',
+      'Using automated tools to scrape, enumerate or abuse the service.',
+      'Reselling, sublicensing or commercially redistributing the service without written permission.',
+      'Uploading or storing files through J-Cloud in a way that turns it into a general file-hosting or backup service for third parties.',
+      'Using the service for unsolicited bulk messages, spam or unlawful marketing.',
+      'Using the service for cryptocurrency mining or other resource abuse on someone else\'s computer.',
+      'Removing or hiding security, copyright or licence notices.',
+      'Helping or encouraging anyone else to do any of the above.',
+    ],
+  },
+  {
+    title: 'Your devices and accounts',
+    paragraphs: [
+      'You are responsible for the security of your account, paired devices and files. Revoke a device you no longer use or no longer trust. Report suspected abuse or compromise to [Insert security contact email] or [Insert support contact email].',
+      'Do not share passwords, access tokens, refresh tokens or encryption keys with anyone you do not trust.',
+    ],
+  },
+  {
+    title: 'Enforcement',
+    paragraphs: [
+      'If we reasonably believe you have broken this Policy, we may take one or more of these steps:',
+      'We will consider the seriousness of the breach and any explanation you give. Some breaches may lead to immediate suspension to protect the service or other users.',
+    ],
+    items: [
+      'Warn you and ask you to stop.',
+      'Limits or suspend affected features.',
+      'Revoke devices or end sessions.',
+      'Suspend or terminate your account.',
+      'Refuse or reverse a payment where the law allows.',
+      'Report the matter to the police, a regulator or another competent authority where required or permitted by law.',
+      'Take legal action to protect the service, other users or third parties.',
+    ],
+  },
+  {
+    title: 'Appeals and complaints',
+    paragraphs: [
+      'If you disagree with an enforcement action, contact [Insert complaints contact email]. See the Complaints Procedure. Nothing in this Policy limits rights you have under applicable law.',
+    ],
+  },
+  {
+    title: 'Changes to this Policy',
+    paragraphs: [
+      'We may update this Policy. The latest version is published on this website with a new last-updated date. Where required, we will give notice of material changes.',
+    ],
+  },
+  {
+    title: 'Contact',
+    paragraphs: [
+      `Support: ${legalConfig.supportEmail}`,
+      `Security: ${legalConfig.securityEmail}`,
+      `Complaints: ${legalConfig.complaintsEmail}`,
+    ],
+  },
+];
+
+export const prerender = true;
+---
+<LegalLayout
+  title="Acceptable Use Policy"
+  description="Prohibited conduct and how the policy is enforced."
+  sections={sections}
+/>
