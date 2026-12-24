@@ -38,6 +38,13 @@ const socialImage = new URL(image, Astro.site ?? siteConfig.siteUrl);
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={socialImage} />
     {structuredData && <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />}
+    <script type="application/ld+json" set:html={JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'Organization',
+      'name': 'J-Cloud',
+      'url': siteConfig.siteUrl,
+      'logo': new URL('/images/j-cloud-logo.png', siteConfig.siteUrl).href,
+    })} />
   </head>
   <body>
     <a class="skip-link" href="#main-content">Skip to content</a>
